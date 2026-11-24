@@ -4,6 +4,18 @@
 
 **1080p 全屏运动实测**中，服务端每秒取得 **59.13** 个 H.264 帧，Windows 窗口观测到 **41.91 FPS**。三轮无探针测试中，Windows 实际显示 **40.44–43.52 FPS**。RGA 的主要收益是降低板端 CPU 开销。在近 60 FPS 的全屏输入下，两版客户端平均都约为 42 FPS。
 
+## 在 K7 上安装
+
+[下载 ARM64 安装包和 SHA-256 校验文件](https://github.com/zhangjunnan8/rustdesk-rk3576-rga-mpp/releases/tag/v1.5.3-rk3576.1) · [中文安装教程](res/rkmpp/INSTALL.zh-CN.md)
+
+适用环境为 RK3576、Ubuntu 24.04 ARM64、厂商 MPP/RGA 运行库和 X11 桌面。安装包包含图形界面和硬编码服务。将 `.deb` 与 `SHA256SUMS` 下载到板上的同一目录，在该目录运行：
+
+```sh
+sha256sum -c SHA256SUMS && sudo apt install ./rustdesk-rk3576-rga-mpp-1.5.3-r1-arm64.deb
+```
+
+安装会重启服务。Windows 控制端沿用官方客户端。教程包含从旧部署升级、直连设置、确认 RGA/MPP 生效和回退步骤。
+
 ## 各阶段提升了多少
 
 测试使用 RK3576、Ubuntu 24.04 arm64、1920×1080 无头 Xfce/X11 桌面、Windows 官方 RustDesk 1.5.3、局域网 Wi-Fi 直连，客户端画质 50、上限 60 FPS。窗口帧率通过画面上的帧编号计数。延迟从板端开始绘制，到 Windows 观察到对应画面。P50 是中位数，P95 是 95% 的样本都能达到的延迟上界。
@@ -55,7 +67,7 @@ CPU 转色版将 NV12 先写入临时缓冲区，再做一次整帧复制。RGA 
 
 在这组独立测试中，取得码流的耗时降低约 **27%**，进程 CPU 时间降低约 **70%**。窗口动画、全屏动画和独立编码测试采用不同负载，性能比较应使用同一组内的对照。[逐轮数据和测量口径](res/rkmpp/validation-k7.md)
 
-## 构建与运行
+## 从源码构建与手动部署
 
 已验证环境为 K7 的 Ubuntu 24.04 arm64、厂商 MPP/RGA 驱动及开发包、X11 桌面。先安装匹配的官方 RustDesk 1.5.3 ARM64 桌面包及构建依赖，确认服务账号可使用 `/dev/mpp_service` 和 `/dev/rga`。[工具链、依赖及构建说明](res/rkmpp/README.md)
 
